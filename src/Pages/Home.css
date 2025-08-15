@@ -1,0 +1,74 @@
+.hero-section {
+  height: 90vh;
+  background-image: url("https://images.pexels.com/photos/33375092/pexels-photo-33375092.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  position: relative;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4); /* dark overlay for text visibility */
+}
+
+.hero-content {
+  position: relative;
+  color: white;
+  max-width: 600px;
+  padding: 20px;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-btn {
+  background-color: #22C55E;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  
+}
+#btn-grp{
+  display:flex;
+  flex-wrap: wrap;
+  justify-content:center; 
+  gap:40px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+  .hero-content p {
+    font-size: 1rem;
+  }
+}
+
+
+/* 320px and below */
+/* @media (max-width: 320px) {
+  #btn-grp{
+    display:block !important;
+  }
+} */

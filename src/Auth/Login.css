@@ -1,0 +1,4 @@
+.placeholder-white::placeholder {
+  color: rgb(151, 151, 151) !important;
+  opacity: 1; /* Full visibility */
+}

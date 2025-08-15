@@ -1,4 +1,7 @@
-#section {
-  background-color: #e6e3e3 !important;
+body{
+  background-color: #0F172A !important;
 }
 
+*{
+    box-sizing:border-box;
+}

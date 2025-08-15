@@ -13,14 +13,15 @@ const  ProductAPI = {
     const res = req.json();
     return res;
   },
-  
- FetchBySearchQuery : async(query) => {
-  
-    const req = await fetch(`https://fakestoreapi.com/products`);
-    const res = await req.json();
-    return res.filter((product)=> product.title.toLowerCase().includes(query));
-    
-  }
+
+  FetchBySearchQuery: async (query) => {
+  const req = await fetch(`https://fakestoreapi.com/products`);
+  const res = await req.json();
+  return res.filter(product =>
+    product.title.toLowerCase().includes(query.toLowerCase())
+  );
+}
+
 }
 
 

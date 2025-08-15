@@ -1,71 +1,66 @@
-import React, { useState,useEffect, useContext } from 'react'
+import React, { useState, useEffect, useContext } from 'react';
 import './ProductDetail.css';
 import { useParams } from 'react-router-dom';
 import ProductAPI from '../Services/ProductAPI';
 import { MyContext } from '../Context/CartContext';
-import './ProductDetail';
+import Footer from '../Components/Footer';
 
 function ProductDetail() {
   const { AddToCart, RemoveToItem, SubTotalFunc, IncreaseQuantity, DecreaseQuantity } = useContext(MyContext);
-  const {id} = useParams();
+  const { id } = useParams();
   const [productDetail, setProductDetails] = useState(null);
 
   useEffect(() => {
-    
-    async function fetch(){
-
+    async function fetch() {
       const product = await ProductAPI.FetchByProductId(id);
       setProductDetails(product);
-
     }
-
     fetch();
-  }, [id])
+  }, [id]);
 
   if (!productDetail) {
-    return <h2>Loading...</h2>;   
+    return <h2 className="loading">Loading...</h2>;
   }
-  
+
   return (
-    <div id="section2">
-      
-      <div class="cardProduct">
-
-        <div>
-          <img id="pic" src={productDetail.image} alt="..."/>
+    <>
+    <div className="product-detail-container">
+      <div className="product-card">
+        {/* Image Section */}
+        <div className="product-image">
+          <img src={productDetail.image} alt={productDetail.title} />
         </div>
 
-        <div class="textPart">
-          <div>
-           <h5>{productDetail.title}</h5>
-           <h6>Price : {productDetail.price} Rs</h6>
-           <p>Description : {productDetail.description}</p>
-           
-           </div>
-           <div>
-           <h6>Sub Total : {SubTotalFunc(productDetail.id)} Rs</h6>
-              <button id="btn" type="button" className="btn btn-primary" onClick={() => AddToCart(productDetail)}>
-                 Add to Cart <i className="bi bi-cart3"></i>
-              </button>
+        {/* Details Section */}
+        <div className="product-info">
+          <h2 className="product-title">{productDetail.title}</h2>
+          <p className="product-price">Price: <span>{productDetail.price} Rs</span></p>
+          <p className="product-description">{productDetail.description}</p>
+          <p className="product-subtotal">
+            Sub Total: <span>{SubTotalFunc(productDetail.id)} Rs</span>
+          </p>
 
-             <i className="bi bi-plus" onClick={()=>IncreaseQuantity(productDetail.id)}></i> 
-             <i className="bi bi-dash" onClick={()=>DecreaseQuantity(productDetail.id)}></i> 
+          <div className="button-group">
+            <button className="btn primary" onClick={() => AddToCart(productDetail)}>
+              Add to Cart <i className="bi bi-cart3"></i>
+            </button>
 
-              <button id="btn" type="button" className="btn btn-primary" onClick={() => RemoveToItem(productDetail.id)}>
-                 Remove <i className="bi bi-cart3"></i>
-              </button>
-             </div>
+            <div className="quantity-controls">
+              <i className="bi bi-plus" onClick={() => IncreaseQuantity(productDetail.id)}></i>
+              <i className="bi bi-dash" onClick={() => DecreaseQuantity(productDetail.id)}></i>
+            </div>
+
+            <button className="btn danger" onClick={() => RemoveToItem(productDetail.id)}>
+              Remove <i className="bi bi-cart3"></i>
+            </button>
+          </div>
         </div>
-
-        
       </div>
-
-
-    
-
       
     </div>
-  )
+    <Footer/>
+    </>
+  );
 }
 
-export default ProductDetail
+export default ProductDetail;

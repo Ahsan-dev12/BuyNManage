@@ -1,40 +1,56 @@
-import { Link } from 'react-router-dom';
-import React, { useState,useContext } from "react";
+import { Link } from "react-router-dom";
+import React, { useContext, useState } from "react";
 import { MyContext } from "../Context/CartContext";
 import "./Header.css";
 
+function Header({ query, setQuery }) {
+  const { cartItem } = useContext(MyContext);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-function Header({query, setQuery}) {
-  const{cartItem, AddToCart} = useContext(MyContext)
   return (
-    <>
-      <nav className="navbar navbar-light bg-light">
-        <div>
-          <a className="navbar-brand">E-commerce</a>
+    <header className="site-header">
+      <div className="header-container">
+        {/* Logo */}
+        <div className="logo">
+          <Link to="/">E-Commerce</Link>
         </div>
 
-        <div className="searchbar">
-          <form className="form-inline">
-            <input className="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search" value={query} onChange={(e)=>(setQuery(e.target.value))}/>
-          </form>
+        {/* Hamburger Icon (Mobile) */}
+        <div
+          className="hamburger"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          <i className="bi bi-list"></i>
         </div>
 
-        <div>
-          <Link to = "/cart">
-          <i className="bi bi-cart3" id='icon'></i>
-          <span>{cartItem.length}</span>
+        {/* Nav + Search + Cart */}
+        <nav className={`nav-links ${menuOpen ? "active" : ""}`}>
+          <Link to="/">Home</Link>
+          <Link to="/products">Products</Link>
+         
+
+          {/* Search Bar */}
+          <div className="searchbar">
+            <input
+              type="search"
+              placeholder="Search here..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+
+          {/* Cart */}
+         
+        </nav>
+         <Link to="/cart" className="cart-icon">
+            <i className="bi bi-cart3"></i>
+            {cartItem.length > 0 && (
+              <span className="cart-badge">{cartItem.length}</span>
+            )}
           </Link>
-        </div>
-      </nav>
-    </>
+      </div>
+    </header>
   );
 }
 
 export default Header;
-
-
-
-
-
-
-{/* <button className="btn btn-outline-success my-2 my-sm-0" type="submit"> Search </button> */}

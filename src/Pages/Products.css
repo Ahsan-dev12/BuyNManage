@@ -1,10 +1,40 @@
+#loading{
+    color: aliceblue !important;
+    margin: 10px;
+    padding: 10px;
+}
 
 #section{
-
-    background-color: #e6e3e3 !important;
+    background-color: #0F172A !important;
+    
+    
 }
 
 #productrow{
     margin-top: 20px;
-    
+    margin-bottom: 20px;
+}
+
+/* 768px and below */
+@media (max-width: 768px) {
+    /* #productrow{
+        width:80%;
+} */
+
+}
+  
+
+/* 425px and below */
+@media (max-width: 425px) {
+  /* Styles for large mobile phones */
+}
+
+/* 375px and below */
+@media (max-width: 375px) {
+  /* Styles for medium mobile phones (e.g., iPhone X) */
+}
+
+/* 320px and below */
+@media (max-width: 320px) {
+  
 }
